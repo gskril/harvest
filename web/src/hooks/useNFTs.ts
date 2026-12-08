@@ -1,10 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { useAccount, useChainId } from 'wagmi'
+import { useChainId, useConnection } from 'wagmi'
 
 import { getNFTsWithAcquisition } from '@/lib/opensea'
 
 export function useNFTs() {
-  const { address, isConnected } = useAccount()
+  const { address, isConnected } = useConnection()
   const chainId = useChainId()
 
   const { data, isLoading, error, refetch } = useQuery({

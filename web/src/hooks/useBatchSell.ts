@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { encodeFunctionData } from 'viem'
 import {
-  useAccount,
   useCapabilities,
   useChainId,
   useConfig,
+  useConnection,
   useSendCalls,
   useWaitForCallsStatus,
 } from 'wagmi'
@@ -46,7 +46,7 @@ interface UseBatchSellReturn {
 }
 
 export function useBatchSell(): UseBatchSellReturn {
-  const { address } = useAccount()
+  const { address } = useConnection()
   const chainId = useChainId()
   const config = useConfig()
 
@@ -78,7 +78,7 @@ export function useBatchSell(): UseBatchSellReturn {
 
   // useSendCalls for batching transactions
   const {
-    sendCalls,
+    mutate: sendCalls,
     data: sendCallsData,
     error: sendCallsError,
     reset: resetSendCalls,
