@@ -1,12 +1,12 @@
-import { ConnectButton } from '@rainbow-me/rainbowkit'
 import { Github, Wheat } from 'lucide-react'
-import { useAccount } from 'wagmi'
+import { useConnection } from 'wagmi'
 
 import { HarvestInfo } from '@/components/HarvestInfo'
 import { NFTList } from '@/components/NFTList'
+import { ConnectButton } from '@/components/wallet/ConnectButton'
 
 function App() {
-  const { isConnected } = useAccount()
+  const { isConnected } = useConnection()
 
   return (
     <div className="min-h-screen bg-background">
@@ -27,7 +27,7 @@ function App() {
             >
               <Github className="h-5 w-5" />
             </a>
-            <ConnectButton showBalance={false} />
+            <ConnectButton />
           </div>
         </div>
       </header>

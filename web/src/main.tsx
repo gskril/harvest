@@ -1,13 +1,12 @@
 import React from 'react'
 
-import { RainbowKitProvider, darkTheme } from '@rainbow-me/rainbowkit'
-import '@rainbow-me/rainbowkit/styles.css'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import ReactDOM from 'react-dom/client'
 import { Toaster } from 'react-hot-toast'
 import { WagmiProvider } from 'wagmi'
 
 import App from './App'
+import { WalletModalProvider } from './components/wallet/WalletModalProvider'
 import './index.css'
 import { config } from './wagmi'
 
@@ -17,13 +16,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
-        <RainbowKitProvider
-          theme={darkTheme({
-            accentColor: '#7c3aed',
-            accentColorForeground: 'white',
-            borderRadius: 'medium',
-          })}
-        >
+        <WalletModalProvider>
           <App />
           <Toaster
             position="bottom-right"
@@ -48,7 +41,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
               },
             }}
           />
-        </RainbowKitProvider>
+        </WalletModalProvider>
       </QueryClientProvider>
     </WagmiProvider>
   </React.StrictMode>

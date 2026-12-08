@@ -9,9 +9,9 @@ import {
 } from 'lucide-react'
 import toast from 'react-hot-toast'
 import {
-  useAccount,
   useChainId,
   useConfig,
+  useConnection,
   useWaitForTransactionReceipt,
   useWriteContract,
 } from 'wagmi'
@@ -239,7 +239,7 @@ function NFTItem({
 }
 
 function ManualSellForm() {
-  const { address } = useAccount()
+  const { address } = useConnection()
   const chainId = useChainId()
   const config = useConfig()
   const harvestDeployed = isHarvestDeployed(chainId)
@@ -253,13 +253,13 @@ function ManualSellForm() {
   const toastIdRef = useRef<string | null>(null)
 
   const {
-    writeContract: writeApprove,
+    mutate: writeApprove,
     data: approveHash,
     error: approveError,
     reset: resetApprove,
   } = useWriteContract()
   const {
-    writeContract: writeSell,
+    mutate: writeSell,
     data: sellHash,
     error: sellError,
     reset: resetSell,
@@ -580,7 +580,7 @@ function ManualSellForm() {
 
 function NFTListWithOpenSea() {
   const { nfts, isLoading, error, totalCount, refetch } = useNFTs()
-  const { address } = useAccount()
+  const { address } = useConnection()
   const chainId = useChainId()
   const config = useConfig()
   const [sellingNFT, setSellingNFT] = useState<string | null>(null)
@@ -609,13 +609,13 @@ function NFTListWithOpenSea() {
   } = useBatchSell()
 
   const {
-    writeContract: writeApprove,
+    mutate: writeApprove,
     data: approveHash,
     error: approveError,
     reset: resetApprove,
   } = useWriteContract()
   const {
-    writeContract: writeSell,
+    mutate: writeSell,
     data: sellHash,
     error: sellError,
     reset: resetSell,
